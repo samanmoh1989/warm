@@ -2,7 +2,7 @@ name: Warm Cache
 
 on:
   schedule:
-    - cron: '0,30 * * * *'
+      - cron: '12,42 * * * *'
   workflow_dispatch:
 
 permissions:
