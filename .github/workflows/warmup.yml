@@ -3,7 +3,7 @@ name: Warm Cache
 on:
   schedule:
     # اجرا در دقیقه ۱۲ و ۴۲ هر ساعت (به وقت UTC)
-    - cron: '12,42 * * * *'
+        - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:
