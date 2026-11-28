@@ -2,7 +2,7 @@ name: Warm3diba Hourly
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+      - cron: '15,0 * * * *' # یا تنظیمات مشابه
   workflow_dispatch:
 
 jobs:
