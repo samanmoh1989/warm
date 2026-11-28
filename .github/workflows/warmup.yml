@@ -2,7 +2,6 @@ name: Warm Cache
 
 on:
   schedule:
-    # اجرا در دقایق 0 و 45 هر ساعت
     - cron: '0,45 * * * *'
   workflow_dispatch:
 
