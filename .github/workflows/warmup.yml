@@ -1,13 +1,23 @@
-name: Warm3diba Hourly
+name: Warm Cache
 
 on:
   schedule:
-      - cron: '15,0 * * * *' # یا تنظیمات مشابه
+    # اجرا در دقایق 0 و 45 هر ساعت
+    - cron: '0,45 * * * *'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-cache
+  cancel-in-progress: false
 
 jobs:
   run-cache-warmer:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -15,13 +25,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 22
 
       - name: Set up Chrome
-        uses: browser-actions/setup-chrome@latest
+        uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
 
       - name: Install dependencies
-        run: npm install
+        run: npm install puppeteer-core
 
-      - name: Run warm script
+      - name: Run Cache Warmer Script
         run: node warm.js
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
