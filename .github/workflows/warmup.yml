@@ -2,7 +2,8 @@ name: Warm Cache
 
 on:
   schedule:
-      - cron: '12,42 * * * *'
+    # اجرا در دقیقه ۱۲ و ۴۲ هر ساعت (به وقت UTC)
+    - cron: '12,42 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,15 +26,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: 'npm'
 
       - name: Set up Chrome
         uses: browser-actions/setup-chrome@v1
         id: setup-chrome
 
       - name: Install dependencies
-        run: npm install puppeteer-core
+        run: npm install --no-audit --no-fund
 
-      - name: Run Cache Warmer Script
+      - name: Run warm.js
         run: node warm.js
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
