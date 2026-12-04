@@ -1,7 +1,7 @@
 {
-  "name": "warm3diba",
+  "name": "warm",
   "version": "1.0.0",
-  "main": "warm3diba.js",
+  "main": "warm.js",
   "dependencies": {
     "puppeteer-core": "^22.0.0"
   }
